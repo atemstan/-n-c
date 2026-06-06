@@ -1,0 +1,249 @@
+#include <stdio.h>
+
+/*
+int allpos(int a, int b, int c){//toan bo kha nang
+    int count=0;
+    while(1){
+        if(0<a<=10&&0<=b<=7){
+            a--;
+            b++;
+        }else{
+            count++;
+            break;
+        }
+    }
+    while(1){
+        if(0<a<=10&&0<=c<=4){
+            a--;
+            c++;
+        }else{
+            count++;
+            break;
+        }
+    }
+    while(1){
+        if(0<b<=7&&0<=a<=10){
+            a++;
+            b--;
+        }else{
+            count++;
+            break;
+        }
+    }
+    while(1){
+        if(0<b<=7&&0<=c<=4){
+            b--;
+            c++;
+        }else{
+            count++;
+            break;
+        }
+    }
+    while(1){
+        if(0<c<=4&&0<=a<=10){
+            c--;
+            a++;
+        }else{
+            count++;
+            break;
+        }
+    }
+    while(1){
+        if(0<c<=4&&0<=b<=7){
+            c--;
+            b++;
+        }else{
+            count++;
+            break;
+        }
+    }
+    return count;
+}
+*/
+
+int kiemtra(int a,int b,int c, int visited[], int vitri){//kiem tra da visited chua
+    int t=0;
+    for(int i=0;i<=vitri;i++){
+        if(a*100+b*10+c==visited[i]){
+            t++;
+        }
+    }
+    if(t==0){
+        return 0;
+    }else{
+        return 1;
+    }
+}
+
+
+
+void explore(int* a, int* b, int* c, int visited[], int vitri, int tree[][100]){
+    int count=0;
+    int a1=*a,b1=*b,c1=*c;
+    int t=0;
+    while(1){
+        if(0<*a&&*a<=10&&0<=*b&&*b<7){
+            (*a)--;
+            (*b)++;
+        }else{
+            if(kiemtra(*a,*b,*c,visited,vitri)==1){
+                *a=a1;
+                *b=b1;
+                *c=c1;
+                t++;
+                break;
+            }else{
+                visited[vitri+1]=*a*100+*b*10+*c;
+                tree[vitri][vitri+1]=1;
+                tree[vitri+1][vitri]=1;
+               
+                return;
+                
+            }
+        }
+    }
+    
+    while(1){
+        if(0<*a&&*a<=10&&0<=*c&&*c<4){
+            (*a)--;
+            (*c)++;
+        }else{
+            if(kiemtra(*a,*b,*c,visited,vitri)==1){
+                *a=a1;
+                *b=b1;
+                *c=c1;
+                t++;
+                break;
+            }else{
+                visited[vitri+1]=*a*100+*b*10+*c;
+                tree[vitri][vitri+1]=1;
+                tree[vitri+1][vitri]=1;
+                
+                return;
+            }
+        }
+    }
+    while(1){
+        if(0<*b&&*b<=7&&0<=*a&&*a<10){
+            (*b)--;
+            (*a)++;
+        }else{
+            if(kiemtra(*a,*b,*c,visited,vitri)==1){
+                *a=a1;
+                *b=b1;
+                *c=c1;
+                t++;
+                break;
+            }else{
+                visited[vitri+1]=*a*100+*b*10+*c;
+                tree[vitri][vitri+1]=1;
+                tree[vitri+1][vitri]=1;
+                
+                return;
+            }
+        }
+    }
+    while(1){
+        if(0<*b&&*b<=7&&0<=*c&&*c<4){
+            (*b)--;
+            (*c)++;
+        }else{
+           if(kiemtra(*a,*b,*c,visited,vitri)==1){
+                *a=a1;
+                *b=b1;
+                *c=c1;
+                t++;
+                break;
+            }else{
+                visited[vitri+1]=*a*100+*b*10+*c;
+                tree[vitri][vitri+1]=1;
+                tree[vitri+1][vitri]=1;
+               
+                return;
+            }
+        }
+    }
+    while(1){
+        if(0<*c&&*c<=4&&0<=*a&&*a<10){
+            (*c)--;
+            (*a)++;
+        }else{
+            if(kiemtra(*a,*b,*c,visited,vitri)==1){
+                *a=a1;
+                *b=b1;
+                *c=c1;
+                t++;
+                break;
+            }else{
+                visited[vitri+1]=*a*100+*b*10+*c;
+                tree[vitri][vitri+1]=1;
+                tree[vitri+1][vitri]=1;
+               
+                return;
+            }
+        }
+    }
+    while(1){
+        if(0<*c&&*c<=4&&0<=*b&&*b<7){
+            (*c)--;
+            (*b)++;
+        }else{
+            if(kiemtra(*a,*b,*c,visited,vitri)==1){
+                *a=a1;
+                *b=b1;
+                *c=c1;
+                t++;
+                break;
+            }else{
+                visited[vitri+1]=*a*100+*b*10+*c;
+                tree[vitri][vitri+1]=1;
+                tree[vitri+1][vitri]=1;
+               
+                return;
+            }
+        }
+    }
+    if(t==6){
+       for(int i=0;i<vitri;i++){
+           if(tree[vitri][i]==1){
+               *a=visited[i]/100;
+               *b=visited[i]/10-*a*10;
+               *c=visited[i]-*a*100-*b*10;
+               
+           }
+       }
+    }
+
+}
+
+int main(){
+    int visited[100]={0};
+    int x=0;
+    int y=7;
+    int z=4;
+
+   
+    visited[0]=74;
+    int vitri=0;
+    int tree[100][100]={0};
+    printf("graph dfs{\n");
+    
+    while(1){
+        if(y==2||z==2){
+            for(int i=0;i<100;i++){
+                for(int j=i;j<100;j++){
+                    if(tree[i][j]==1)
+                printf("%d--%d;\n", visited[i],visited[j]);
+                }
+            }
+            printf("}");
+            break;
+        }
+        if(visited[vitri+1]!=0){
+            vitri++;
+        }
+        explore(&x,&y,&z,visited, vitri, tree);
+    }
+    
+    return 0;
+}
